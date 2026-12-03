@@ -1,0 +1,12 @@
+# Служебные файлы ОС
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Зависимости и сборка (при необходимости)
+node_modules/
+dist/
+
+# Временные файлы
+*.tmp
+*.log

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPMN Studio — визуально-графический конструктор BPMN</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">BPMN Studio</div>
+    <div class="subtitle">визуально-графический конструктор BPMN</div>
+    <div class="header-actions">
+      <button id="btnUndo" type="button" class="ghost" title="Отменить (Ctrl+Z)">↶</button>
+      <button id="btnRedo" type="button" class="ghost" title="Повторить (Ctrl+Y)">↷</button>
+      <button id="btnZoomOut" type="button" class="ghost" title="Уменьшить">−</button>
+      <span id="zoomLabel" class="zoom-label">100%</span>
+      <button id="btnZoomIn" type="button" class="ghost" title="Увеличить">+</button>
+      <button id="btnFit" type="button" class="ghost" title="Вписать схему">⤢</button>
+      <button id="btnTheme" type="button" class="ghost" title="Сменить тему">🌗</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel palette">
+      <h2>Палитра</h2>
+
+      <div class="palette-group">
+        <h3>Инструменты</h3>
+        <button type="button" class="tool active" data-tool="select">Выбрать</button>
+        <button type="button" class="tool" data-tool="flow">Поток</button>
+      </div>
+
+      <div class="palette-group">
+        <h3>События</h3>
+        <button type="button" class="tool" data-tool="start">Старт</button>
+        <button type="button" class="tool" data-tool="intermediate">Промежуточное</button>
+        <button type="button" class="tool" data-tool="end">Конец</button>
+      </div>
+
+      <div class="palette-group">
+        <h3>Действия</h3>
+        <button type="button" class="tool" data-tool="task">Зáдача</button>
+        <button type="button" class="tool" data-tool="userTask">Пользовательская задача</button>
+        <button type="button" class="tool" data-tool="serviceTask">Сервисная задача</button>
+      </div>
+
+      <div class="palette-group">
+        <h3>Шлюзы</h3>
+        <button type="button" class="tool" data-tool="gatewayX">Исключительный</button>
+        <button type="button" class="tool" data-tool="gatewayAnd">Параллельный</button>
+      </div>
+
+      <div class="palette-group">
+        <h3>Контейнеры</h3>
+        <button type="button" class="tool" data-tool="pool">Пул</button>
+        <button type="button" class="tool" data-tool="lane">Дорожка</button>
+        <button type="button" class="tool" data-tool="note">Аннотация</button>
+      </div>
+
+      <div class="palette-group">
+        <h3>Схема</h3>
+        <button type="button" id="btnSave" class="ghost wide">Сохранить</button>
+        <button type="button" id="btnLoad" class="ghost wide">Загрузить</button>
+        <button type="button" id="btnExportSvg" class="ghost wide">Экспорт SVG</button>
+        <button type="button" id="btnExportJson" class="ghost wide">Экспорт JSON</button>
+        <button type="button" id="btnImportJson" class="ghost wide">Импорт JSON</button>
+        <button type="button" id="btnClear" class="ghost wide danger">Очистить</button>
+        <input id="fileImport" type="file" accept=".json,application/json" hidden>
+      </div>
+    </aside>
+
+    <section class="canvas-wrap">
+      <div class="canvas-bar">
+        <span id="modeLabel" class="mode-label">Инструмент: выбрать</span>
+        <span id="selectionInfo" class="selection-info">Ничего не выбрано</span>
+      </div>
+      <div id="stage" class="stage">
+        <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="sizeHandle" class="size-handle" hidden></div>
+      </div>
+      <div class="statusbar">
+        <span id="statusText" class="status-text">Готово</span>
+      </div>
+    </section>
+
+    <aside class="panel inspector">
+      <h2>Свойства</h2>
+      <div id="inspectorEmpty" class="inspector-empty">
+        Выберите элемент или поток, чтобы изменить его свойства.
+      </div>
+
+      <div id="inspectorNode" class="inspector-body" hidden>
+        <label>Название
+          <input id="propName" type="text" maxlength="120">
+        </label>
+        <label>Тип
+          <select id="propNodeType">
+            <option value="pool">Пул</option>
+            <option value="lane">Дорожка</option>
+            <option value="start">Старт</option>
+            <option value="intermediate">Промежуточное событие</option>
+            <option value="end">Конец</option>
+            <option value="task">Задача</option>
+            <option value="userTask">Пользовательская задача</option>
+            <option value="serviceTask">Сервисная задача</option>
+            <option value="gatewayX">Исключительный шлюз</option>
+            <option value="gatewayAnd">Параллельный шлюз</option>
+            <option value="note">Аннотация</option>
+          </select>
+        </label>
+        <button id="btnDeleteNode" type="button" class="ghost wide danger">Удалить элемент</button>
+      </div>
+
+      <div id="inspectorFlow" class="inspector-body" hidden>
+        <label>Тип потока
+          <select id="propFlowType">
+            <option value="sequence">Последовательный</option>
+            <option value="message">Сообщения</option>
+            <option value="association">Ассоциация</option>
+          </select>
+        </label>
+        <p id="flowEnds" class="flow-ends"></p>
+        <button id="btnDeleteFlow" type="button" class="ghost wide danger">Удалить поток</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
