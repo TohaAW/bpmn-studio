@@ -49,5 +49,3 @@ flow = { id, type, from, to }
 Типы узлов: `pool`, `lane`, `start`, `intermediate`, `end`, `task`,
 `userTask`, `serviceTask`, `gatewayX`, `gatewayAnd`, `note`.
 Типы потоков: `sequence`, `message`, `association`.
-
-> Статус: требования утверждены, переданы на этап разработки.
